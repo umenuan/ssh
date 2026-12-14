@@ -30,7 +30,7 @@ EOF
     systemctl restart hysteria-server.service
     ufw allow "$PORT/udp" >/dev/null 2>&1 || true
     IP=$(hostname -I | awk '{print $1}')
-    echo "hysteria2://${PASS}@${IP}:${PORT}?insecure=1&pinSHA256=${pinSHA256}#HY2-${IP}" | tee /etc/hysteria/node.txt
+    echo "hysteria2://${PASS}@${IP}:${PORT}?insecure=1&pinSHA256=${pinSHA256}#HY-${IP}" | tee /etc/hysteria/node.txt
 }
 
 do_uninstall(){
